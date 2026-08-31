@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>潔牙檢查表</title>
+<title>潔牙&amp;擦桌子檢查表</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -11,12 +11,13 @@
     --mint-bg: #EAF6F1;
     --mint-card: #FFFFFF;
     --mint-deep: #1E8A6E;
-    --mint-mid: #4FB894;
     --mint-pale: #CDEEE1;
+    --sky-deep: #2277B8;
+    --sky-pale: #D6ECF9;
     --coral: #FF7A59;
-    --coral-pale: #FFE4DB;
     --ink: #1F332C;
     --ink-soft: #5B6E66;
+    --line: #E3EFEA;
     --shadow: 0 6px 0 rgba(0,0,0,0.06);
   }
   *{box-sizing:border-box;}
@@ -26,59 +27,37 @@
     background:var(--mint-bg);
     font-family:'Noto Sans TC', sans-serif;
     color:var(--ink);
-    padding:32px 20px 60px;
+    padding:56px 48px 90px;
     display:flex;
     justify-content:center;
   }
-  .page{ width:100%; max-width:840px; }
-  header{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-end;
-    flex-wrap:wrap;
-    gap:16px;
-    margin-bottom:28px;
-  }
+  .page{ width:100%; max-width:1700px; }
+  .page-header{ margin-bottom:36px; }
   h1{
     font-family:'Baloo 2', 'Noto Sans TC', sans-serif;
     font-weight:700;
-    font-size:32px;
-    margin:0 0 4px;
+    font-size:64px;
+    margin:0 0 10px;
     color:var(--mint-deep);
   }
-  .date{ font-size:14px; color:var(--ink-soft); }
-  .progress-box{
-    background:var(--mint-card);
-    border-radius:16px;
-    box-shadow:var(--shadow);
-    padding:12px 20px;
-    text-align:right;
-    min-width:150px;
-  }
-  .progress-num{
-    font-family:'Baloo 2', sans-serif;
-    font-size:26px;
-    font-weight:700;
-    color:var(--mint-deep);
-  }
-  .progress-label{ font-size:12px; color:var(--ink-soft); }
+  .date{ font-size:26px; color:var(--ink-soft); }
 
   .toolbar{
     display:flex;
     align-items:center;
-    gap:10px;
+    gap:18px;
     flex-wrap:wrap;
-    margin-bottom:22px;
-    font-size:14px;
+    margin-bottom:34px;
+    font-size:24px;
     color:var(--ink-soft);
   }
-  .toolbar label{ display:flex; align-items:center; gap:6px; }
+  .toolbar label{ display:flex; align-items:center; gap:12px; }
   .toolbar input[type=number]{
-    width:64px;
-    padding:6px 8px;
-    border-radius:8px;
-    border:1.5px solid var(--mint-pale);
-    font-size:14px;
+    width:100px;
+    padding:12px 14px;
+    border-radius:14px;
+    border:2px solid var(--mint-pale);
+    font-size:24px;
     font-family:inherit;
     text-align:center;
   }
@@ -88,145 +67,198 @@
     color:var(--mint-deep);
     font-family:'Noto Sans TC', sans-serif;
     font-weight:500;
-    font-size:13px;
-    padding:8px 16px;
-    border-radius:20px;
+    font-size:22px;
+    padding:14px 30px;
+    border-radius:30px;
     box-shadow:var(--shadow);
     cursor:pointer;
   }
   .toolbar button:active{ transform:translateY(2px); box-shadow:none; }
   .toolbar .reset-btn{ color:var(--coral); margin-left:auto; }
 
+  .summary{
+    display:flex;
+    gap:24px;
+    margin-bottom:40px;
+    flex-wrap:wrap;
+  }
+  .summary-box{
+    background:var(--mint-card);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+    padding:20px 32px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    font-size:24px;
+    color:var(--ink-soft);
+  }
+  .summary-box .emoji{ font-size:38px; }
+  .summary-box .num{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:32px;
+  }
+  .summary-box.tooth .num{ color:var(--mint-deep); }
+  .summary-box.table .num{ color:var(--sky-deep); }
+
   .grid{
     display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(76px, 1fr));
-    gap:12px;
+    grid-template-columns:repeat(auto-fill, minmax(210px, 1fr));
+    gap:26px;
   }
-  .seat{
-    aspect-ratio:1/1;
-    border:none;
-    border-radius:16px;
+  .seat-card{
     background:var(--mint-card);
+    border-radius:30px;
     box-shadow:var(--shadow);
-    cursor:pointer;
+    padding:24px 16px 20px;
     display:flex;
     flex-direction:column;
     align-items:center;
-    justify-content:center;
-    gap:2px;
-    padding:6px;
-    transition:transform 0.12s ease;
-    position:relative;
-    color:var(--ink-soft);
+    gap:18px;
   }
-  .seat:active{ transform:translateY(3px); box-shadow:none; }
-  .seat .num{
+  .seat-card .seat-num{
     font-family:'Baloo 2', sans-serif;
     font-weight:700;
-    font-size:20px;
-    line-height:1;
+    font-size:30px;
+    color:var(--ink);
   }
-  .seat .caption{
-    font-size:10px;
-    color:var(--ink-soft);
+  .task-row{
+    display:flex;
+    gap:16px;
   }
-  .seat.done{
-    background:var(--mint-pale);
-    color:var(--mint-deep);
+  .task-btn{
+    width:84px;
+    height:84px;
+    border-radius:20px;
+    border:3px solid var(--line);
+    background:#FBFDFC;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    transition:transform 0.12s ease;
+    position:relative;
   }
-  .seat.done .caption{ color:var(--mint-deep); }
-  .seat .tooth{
-    width:26px;
-    height:26px;
-    display:none;
+  .task-btn:active{ transform:translateY(3px); }
+  .task-btn .icon{
+    width:48px;
+    height:48px;
+    opacity:0.35;
   }
-  .seat.done .tooth{ display:block; }
-  .seat.done .num{ display:none; }
-
-  .seat.done .tooth{
+  .task-btn.done .icon{
+    opacity:1;
     animation:pop 0.35s cubic-bezier(.34,1.56,.64,1);
   }
+  .task-btn.tooth.done{ background:var(--mint-pale); border-color:var(--mint-deep); }
+  .task-btn.table.done{ background:var(--sky-pale); border-color:var(--sky-deep); }
+
   @keyframes pop{
     0%{ transform:scale(0.3) rotate(-15deg); opacity:0; }
     70%{ transform:scale(1.15) rotate(4deg); opacity:1; }
-    100%{ transform:scale(1) rotate(0deg); }
+    100%{ transform:scale(1) rotate(0deg); opacity:1; }
   }
 
   footer{
-    margin-top:36px;
+    margin-top:44px;
     text-align:center;
-    font-size:12px;
+    font-size:20px;
     color:var(--ink-soft);
   }
 
-  @media (max-width:480px){
-    h1{ font-size:26px; }
-    .grid{ grid-template-columns:repeat(auto-fill, minmax(64px, 1fr)); }
+  @media (max-width:900px){
+    h1{ font-size:40px; }
+    .grid{ grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); }
+    .task-btn{ width:64px; height:64px; }
+    .task-btn .icon{ width:36px; height:36px; }
   }
 </style>
 </head>
 <body>
 <div class="page">
 
-  <header>
-    <div>
-      <h1>潔牙檢查表</h1>
-      <div class="date" id="today"></div>
-    </div>
-    <div class="progress-box">
-      <div class="progress-num"><span id="doneCount">0</span> / <span id="totalCount">30</span></div>
-      <div class="progress-label">已完成潔牙</div>
-    </div>
-  </header>
+  <div class="page-header">
+    <h1>潔牙&amp;擦桌子檢查表</h1>
+    <div class="date" id="today"></div>
+  </div>
 
   <div class="toolbar">
     <label>班級人數
-      <input type="number" id="seatInput" min="1" max="60" value="30">
+      <input type="number" id="seatInput" min="1" max="60" value="16">
     </label>
     <button id="applyBtn">套用</button>
     <button class="reset-btn" id="resetBtn">全部清空</button>
   </div>
 
+  <div class="summary">
+    <div class="summary-box tooth">
+      <span class="emoji">🦷</span>
+      <span><span class="num" id="toothDone">0</span> / <span id="toothTotal">16</span> 完成潔牙</span>
+    </div>
+    <div class="summary-box table">
+      <span class="emoji">🧽</span>
+      <span><span class="num" id="tableDone">0</span> / <span id="tableTotal">16</span> 完成擦桌</span>
+    </div>
+  </div>
+
   <div class="grid" id="grid"></div>
 
-  <footer>點一下座號，完成潔牙就會長出一顆健康的牙齒</footer>
+  <footer>每個座號有兩個按鈕：左邊 🦷 潔牙、右邊 🧽 擦桌子，點一下切換完成狀態</footer>
 
 </div>
 
 <script>
-  const grid = document.getElementById('grid');
-  const doneCountEl = document.getElementById('doneCount');
-  const totalCountEl = document.getElementById('totalCount');
-  const seatInput = document.getElementById('seatInput');
-  const todayEl = document.getElementById('today');
-
-  const toothSVG = `
-    <svg class="tooth" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  const toothIcon = `
+    <svg class="icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
       <path d="M24 6c-6 0-9 3-9 3-4 0-7 3-7 8 0 6 2 10 3 15 1 4 2 8 5 8 4 0 3-9 8-9s4 9 8 9c3 0 4-4 5-8 1-5 3-9 3-15 0-5-3-8-7-8 0 0-3-3-9-3z" fill="#F4FBF8" stroke="#1E8A6E" stroke-width="2" stroke-linejoin="round"/>
       <ellipse cx="19" cy="17" rx="2.4" ry="3.2" fill="#CDEEE1"/>
     </svg>
   `;
 
+  const tableIcon = `
+    <svg class="icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+      <rect x="7" y="18" width="34" height="6" rx="2" fill="#F0FAFF" stroke="#2277B8" stroke-width="2"/>
+      <rect x="11" y="24" width="4" height="14" rx="1.5" fill="#2277B8"/>
+      <rect x="33" y="24" width="4" height="14" rx="1.5" fill="#2277B8"/>
+      <path d="M6 10l3 3M9 10l-3 3" stroke="#2277B8" stroke-width="2" stroke-linecap="round"/>
+      <path d="M39 8l3 3M42 8l-3 3" stroke="#2277B8" stroke-width="2" stroke-linecap="round"/>
+      <path d="M22 6l2.5 2.5M24.5 6L22 8.5" stroke="#2277B8" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  `;
+
+  const grid = document.getElementById('grid');
+  const seatInput = document.getElementById('seatInput');
+  const todayEl = document.getElementById('today');
+
   function buildGrid(n){
     grid.innerHTML = '';
     for(let i = 1; i <= n; i++){
-      const btn = document.createElement('button');
-      btn.className = 'seat';
-      btn.dataset.seat = i;
-      btn.innerHTML = `<span class="num">${i}</span>${toothSVG}<span class="caption">${i} 號</span>`;
-      btn.addEventListener('click', () => {
-        btn.classList.toggle('done');
-        updateProgress();
+      const card = document.createElement('div');
+      card.className = 'seat-card';
+      card.innerHTML = `
+        <div class="seat-num">${i} 號</div>
+        <div class="task-row">
+          <button class="task-btn tooth" data-task="tooth" title="潔牙">${toothIcon}</button>
+          <button class="task-btn table" data-task="table" title="擦桌子">${tableIcon}</button>
+        </div>
+      `;
+      card.querySelectorAll('.task-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('done');
+          updateProgress();
+        });
       });
-      grid.appendChild(btn);
+      grid.appendChild(card);
     }
-    totalCountEl.textContent = n;
+    document.getElementById('toothTotal').textContent = n;
+    document.getElementById('tableTotal').textContent = n;
     updateProgress();
   }
 
   function updateProgress(){
-    const done = grid.querySelectorAll('.seat.done').length;
-    doneCountEl.textContent = done;
+    document.getElementById('toothDone').textContent = grid.querySelectorAll('.task-btn.tooth.done').length;
+    document.getElementById('tableDone').textContent = grid.querySelectorAll('.task-btn.table.done').length;
   }
 
   document.getElementById('applyBtn').addEventListener('click', () => {
@@ -238,7 +270,7 @@
   });
 
   document.getElementById('resetBtn').addEventListener('click', () => {
-    grid.querySelectorAll('.seat.done').forEach(el => el.classList.remove('done'));
+    grid.querySelectorAll('.task-btn.done').forEach(el => el.classList.remove('done'));
     updateProgress();
   });
 
