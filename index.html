@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>潔牙&amp;擦桌子檢查表</title>
+<title>潔牙&amp;擦桌子&amp;漱口檢查表</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -14,6 +14,8 @@
     --mint-pale: #CDEEE1;
     --sky-deep: #2277B8;
     --sky-pale: #D6ECF9;
+    --sun-deep: #C77B12;
+    --sun-pale: #FBE7C6;
     --coral: #FF7A59;
     --ink: #1F332C;
     --ink-soft: #5B6E66;
@@ -27,49 +29,92 @@
     background:var(--mint-bg);
     font-family:'Noto Sans TC', sans-serif;
     color:var(--ink);
-    padding:56px 48px 90px;
+    padding:48px 40px 80px;
     display:flex;
     justify-content:center;
   }
-  .page{ width:100%; max-width:1700px; }
-  .page-header{ margin-bottom:36px; }
+  .layout{
+    width:100%;
+    max-width:1900px;
+    display:flex;
+    gap:36px;
+    align-items:flex-start;
+  }
+  .main-panel{ flex:1; min-width:0; }
+  .page-header{ margin-bottom:30px; }
   h1{
     font-family:'Baloo 2', 'Noto Sans TC', sans-serif;
     font-weight:700;
-    font-size:64px;
-    margin:0 0 10px;
+    font-size:56px;
+    margin:0 0 8px;
     color:var(--mint-deep);
   }
-  .date{ font-size:26px; color:var(--ink-soft); }
+  .date{ font-size:24px; color:var(--ink-soft); }
+
+  .panel{
+    background:var(--mint-card);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+    padding:20px 26px;
+    margin-bottom:28px;
+  }
+  .panel-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:20px;
+    color:var(--ink-soft);
+    margin-bottom:14px;
+  }
+  .task-toggles{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .task-toggle{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:20px;
+    cursor:pointer;
+    padding:8px 16px;
+    border-radius:16px;
+    background:#F5F9F7;
+    border:2px solid var(--line);
+  }
+  .task-toggle input{
+    width:22px;
+    height:22px;
+    cursor:pointer;
+  }
+  .task-toggle .emoji{ font-size:24px; }
 
   .toolbar{
     display:flex;
     align-items:center;
-    gap:18px;
+    gap:16px;
     flex-wrap:wrap;
-    margin-bottom:34px;
-    font-size:24px;
+    font-size:20px;
     color:var(--ink-soft);
   }
-  .toolbar label{ display:flex; align-items:center; gap:12px; }
+  .toolbar label{ display:flex; align-items:center; gap:10px; }
   .toolbar input[type=number]{
-    width:100px;
-    padding:12px 14px;
-    border-radius:14px;
+    width:88px;
+    padding:10px 12px;
+    border-radius:12px;
     border:2px solid var(--mint-pale);
-    font-size:24px;
+    font-size:20px;
     font-family:inherit;
     text-align:center;
   }
   .toolbar button{
     border:none;
-    background:var(--mint-card);
+    background:#F5F9F7;
     color:var(--mint-deep);
     font-family:'Noto Sans TC', sans-serif;
     font-weight:500;
-    font-size:22px;
-    padding:14px 30px;
-    border-radius:30px;
+    font-size:18px;
+    padding:12px 26px;
+    border-radius:26px;
     box-shadow:var(--shadow);
     cursor:pointer;
   }
@@ -78,59 +123,62 @@
 
   .summary{
     display:flex;
-    gap:24px;
-    margin-bottom:40px;
+    gap:20px;
+    margin-bottom:32px;
     flex-wrap:wrap;
   }
   .summary-box{
     background:var(--mint-card);
-    border-radius:24px;
+    border-radius:22px;
     box-shadow:var(--shadow);
-    padding:20px 32px;
+    padding:16px 26px;
     display:flex;
     align-items:center;
-    gap:18px;
-    font-size:24px;
+    gap:16px;
+    font-size:20px;
     color:var(--ink-soft);
   }
-  .summary-box .emoji{ font-size:38px; }
+  .summary-box .emoji{ font-size:32px; }
   .summary-box .num{
     font-family:'Baloo 2', sans-serif;
     font-weight:700;
-    font-size:32px;
+    font-size:28px;
   }
   .summary-box.tooth .num{ color:var(--mint-deep); }
   .summary-box.table .num{ color:var(--sky-deep); }
+  .summary-box.rinse .num{ color:var(--sun-deep); }
 
   .grid{
     display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(210px, 1fr));
-    gap:26px;
+    grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));
+    gap:24px;
   }
   .seat-card{
     background:var(--mint-card);
-    border-radius:30px;
+    border-radius:28px;
     box-shadow:var(--shadow);
-    padding:24px 16px 20px;
+    padding:22px 14px 18px;
     display:flex;
     flex-direction:column;
     align-items:center;
-    gap:18px;
+    gap:16px;
   }
   .seat-card .seat-num{
     font-family:'Baloo 2', sans-serif;
     font-weight:700;
-    font-size:30px;
+    font-size:28px;
     color:var(--ink);
   }
   .task-row{
     display:flex;
-    gap:16px;
+    gap:14px;
+    flex-wrap:wrap;
+    justify-content:center;
   }
   .task-btn{
-    width:84px;
-    height:84px;
-    border-radius:20px;
+    width:78px;
+    height:78px;
+    border-radius:18px;
     border:3px solid var(--line);
     background:#FBFDFC;
     cursor:pointer;
@@ -143,8 +191,8 @@
   }
   .task-btn:active{ transform:translateY(3px); }
   .task-btn .icon{
-    width:48px;
-    height:48px;
+    width:44px;
+    height:44px;
     opacity:0.35;
   }
   .task-btn.done .icon{
@@ -153,6 +201,7 @@
   }
   .task-btn.tooth.done{ background:var(--mint-pale); border-color:var(--mint-deep); }
   .task-btn.table.done{ background:var(--sky-pale); border-color:var(--sky-deep); }
+  .task-btn.rinse.done{ background:var(--sun-pale); border-color:var(--sun-deep); }
 
   @keyframes pop{
     0%{ transform:scale(0.3) rotate(-15deg); opacity:0; }
@@ -161,87 +210,178 @@
   }
 
   footer{
-    margin-top:44px;
+    margin-top:40px;
     text-align:center;
-    font-size:20px;
+    font-size:18px;
     color:var(--ink-soft);
   }
 
+  .board-panel{
+    width:400px;
+    flex-shrink:0;
+    background:#FFFDF3;
+    border-radius:28px;
+    box-shadow:var(--shadow);
+    padding:26px 24px;
+    display:flex;
+    flex-direction:column;
+    min-height:520px;
+  }
+  .board-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:26px;
+    color:var(--sun-deep);
+    margin-bottom:16px;
+  }
+  .board-title .emoji{ font-size:28px; }
+  .board-textarea{
+    flex:1;
+    width:100%;
+    min-height:440px;
+    resize:vertical;
+    border:none;
+    background:transparent;
+    font-family:'Noto Sans TC', sans-serif;
+    font-size:24px;
+    line-height:1.7;
+    color:var(--ink);
+    outline:none;
+  }
+  .board-textarea::placeholder{ color:#C9BE9A; }
+
+  @media (max-width:1100px){
+    .layout{ flex-direction:column; }
+    .board-panel{ width:100%; min-height:220px; }
+    .board-textarea{ min-height:160px; }
+  }
   @media (max-width:900px){
-    h1{ font-size:40px; }
-    .grid{ grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); }
-    .task-btn{ width:64px; height:64px; }
-    .task-btn .icon{ width:36px; height:36px; }
+    h1{ font-size:36px; }
+    .grid{ grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); }
+    .task-btn{ width:60px; height:60px; }
+    .task-btn .icon{ width:34px; height:34px; }
   }
 </style>
 </head>
 <body>
-<div class="page">
+<div class="layout">
 
-  <div class="page-header">
-    <h1>潔牙&amp;擦桌子檢查表</h1>
-    <div class="date" id="today"></div>
-  </div>
-
-  <div class="toolbar">
-    <label>班級人數
-      <input type="number" id="seatInput" min="1" max="60" value="16">
-    </label>
-    <button id="applyBtn">套用</button>
-    <button class="reset-btn" id="resetBtn">全部清空</button>
-  </div>
-
-  <div class="summary">
-    <div class="summary-box tooth">
-      <span class="emoji">🦷</span>
-      <span><span class="num" id="toothDone">0</span> / <span id="toothTotal">16</span> 完成潔牙</span>
+  <div class="main-panel">
+    <div class="page-header">
+      <h1>潔牙&amp;擦桌子&amp;漱口檢查表</h1>
+      <div class="date" id="today"></div>
     </div>
-    <div class="summary-box table">
-      <span class="emoji">🧽</span>
-      <span><span class="num" id="tableDone">0</span> / <span id="tableTotal">16</span> 完成擦桌</span>
+
+    <div class="panel">
+      <div class="panel-title">今天要完成的項目</div>
+      <div class="task-toggles">
+        <label class="task-toggle">
+          <input type="checkbox" data-toggle-task="tooth" checked>
+          <span class="emoji">🦷</span>潔牙
+        </label>
+        <label class="task-toggle">
+          <input type="checkbox" data-toggle-task="table" checked>
+          <span class="emoji">🧽</span>擦桌子
+        </label>
+        <label class="task-toggle">
+          <input type="checkbox" data-toggle-task="rinse" checked>
+          <span class="emoji">🥤</span>漱口
+        </label>
+      </div>
     </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <label>班級人數
+          <input type="number" id="seatInput" min="1" max="60" value="16">
+        </label>
+        <button id="applyBtn">套用</button>
+        <button class="reset-btn" id="resetBtn">全部清空</button>
+      </div>
+    </div>
+
+    <div class="summary" id="summary">
+      <div class="summary-box tooth" data-summary="tooth">
+        <span class="emoji">🦷</span>
+        <span><span class="num" data-done="tooth">0</span> / <span data-total="tooth">16</span> 完成潔牙</span>
+      </div>
+      <div class="summary-box table" data-summary="table">
+        <span class="emoji">🧽</span>
+        <span><span class="num" data-done="table">0</span> / <span data-total="table">16</span> 完成擦桌</span>
+      </div>
+      <div class="summary-box rinse" data-summary="rinse">
+        <span class="emoji">🥤</span>
+        <span><span class="num" data-done="rinse">0</span> / <span data-total="rinse">16</span> 完成漱口</span>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <footer>點一下座號卡片上的按鈕切換完成狀態，上方可以勾選今天需要完成哪些項目</footer>
   </div>
 
-  <div class="grid" id="grid"></div>
-
-  <footer>每個座號有兩個按鈕：左邊 🦷 潔牙、右邊 🧽 擦桌子，點一下切換完成狀態</footer>
+  <div class="board-panel">
+    <div class="board-title"><span class="emoji">📝</span>老師留言板</div>
+    <textarea class="board-textarea" id="teacherBoard" placeholder="在這裡寫下今天想對同學說的話..."></textarea>
+  </div>
 
 </div>
 
 <script>
-  const toothIcon = `
-    <svg class="icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-      <path d="M24 6c-6 0-9 3-9 3-4 0-7 3-7 8 0 6 2 10 3 15 1 4 2 8 5 8 4 0 3-9 8-9s4 9 8 9c3 0 4-4 5-8 1-5 3-9 3-15 0-5-3-8-7-8 0 0-3-3-9-3z" fill="#F4FBF8" stroke="#1E8A6E" stroke-width="2" stroke-linejoin="round"/>
-      <ellipse cx="19" cy="17" rx="2.4" ry="3.2" fill="#CDEEE1"/>
-    </svg>
-  `;
+  const ICONS = {
+    tooth: `
+      <svg class="icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 6c-6 0-9 3-9 3-4 0-7 3-7 8 0 6 2 10 3 15 1 4 2 8 5 8 4 0 3-9 8-9s4 9 8 9c3 0 4-4 5-8 1-5 3-9 3-15 0-5-3-8-7-8 0 0-3-3-9-3z" fill="#F4FBF8" stroke="#1E8A6E" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="19" cy="17" rx="2.4" ry="3.2" fill="#CDEEE1"/>
+      </svg>`,
+    table: `
+      <svg class="icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <rect x="7" y="18" width="34" height="6" rx="2" fill="#F0FAFF" stroke="#2277B8" stroke-width="2"/>
+        <rect x="11" y="24" width="4" height="14" rx="1.5" fill="#2277B8"/>
+        <rect x="33" y="24" width="4" height="14" rx="1.5" fill="#2277B8"/>
+        <path d="M6 10l3 3M9 10l-3 3" stroke="#2277B8" stroke-width="2" stroke-linecap="round"/>
+        <path d="M39 8l3 3M42 8l-3 3" stroke="#2277B8" stroke-width="2" stroke-linecap="round"/>
+        <path d="M22 6l2.5 2.5M24.5 6L22 8.5" stroke="#2277B8" stroke-width="2" stroke-linecap="round"/>
+      </svg>`,
+    rinse: `
+      <svg class="icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13 14h22l-3 24a3 3 0 0 1-3 2.6H19a3 3 0 0 1-3-2.6L13 14z" fill="#FFF8EA" stroke="#C77B12" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M11 14h26" stroke="#C77B12" stroke-width="2" stroke-linecap="round"/>
+        <path d="M17 21c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0" stroke="#C77B12" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M17 27c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0" stroke="#E3A64B" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>`
+  };
 
-  const tableIcon = `
-    <svg class="icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-      <rect x="7" y="18" width="34" height="6" rx="2" fill="#F0FAFF" stroke="#2277B8" stroke-width="2"/>
-      <rect x="11" y="24" width="4" height="14" rx="1.5" fill="#2277B8"/>
-      <rect x="33" y="24" width="4" height="14" rx="1.5" fill="#2277B8"/>
-      <path d="M6 10l3 3M9 10l-3 3" stroke="#2277B8" stroke-width="2" stroke-linecap="round"/>
-      <path d="M39 8l3 3M42 8l-3 3" stroke="#2277B8" stroke-width="2" stroke-linecap="round"/>
-      <path d="M22 6l2.5 2.5M24.5 6L22 8.5" stroke="#2277B8" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-  `;
+  const TASK_META = {
+    tooth: { label: '潔牙' },
+    table: { label: '擦桌子' },
+    rinse: { label: '漱口' }
+  };
 
   const grid = document.getElementById('grid');
   const seatInput = document.getElementById('seatInput');
   const todayEl = document.getElementById('today');
+  const toggles = document.querySelectorAll('[data-toggle-task]');
+
+  function getActiveTasks(){
+    return Array.from(toggles).filter(t => t.checked).map(t => t.dataset.toggleTask);
+  }
 
   function buildGrid(n){
+    const activeTasks = getActiveTasks();
     grid.innerHTML = '';
     for(let i = 1; i <= n; i++){
       const card = document.createElement('div');
       card.className = 'seat-card';
+      const buttons = activeTasks.map(taskId => `
+        <button class="task-btn ${taskId}" data-task="${taskId}" title="${TASK_META[taskId].label}">${ICONS[taskId]}</button>
+      `).join('');
       card.innerHTML = `
         <div class="seat-num">${i} 號</div>
-        <div class="task-row">
-          <button class="task-btn tooth" data-task="tooth" title="潔牙">${toothIcon}</button>
-          <button class="task-btn table" data-task="table" title="擦桌子">${tableIcon}</button>
-        </div>
+        <div class="task-row">${buttons}</div>
       `;
       card.querySelectorAll('.task-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -251,14 +391,27 @@
       });
       grid.appendChild(card);
     }
-    document.getElementById('toothTotal').textContent = n;
-    document.getElementById('tableTotal').textContent = n;
+    updateSummaryVisibility(activeTasks);
+    updateTotals(n);
     updateProgress();
   }
 
+  function updateSummaryVisibility(activeTasks){
+    document.querySelectorAll('[data-summary]').forEach(box => {
+      box.style.display = activeTasks.includes(box.dataset.summary) ? 'flex' : 'none';
+    });
+  }
+
+  function updateTotals(n){
+    document.querySelectorAll('[data-total]').forEach(el => el.textContent = n);
+  }
+
   function updateProgress(){
-    document.getElementById('toothDone').textContent = grid.querySelectorAll('.task-btn.tooth.done').length;
-    document.getElementById('tableDone').textContent = grid.querySelectorAll('.task-btn.table.done').length;
+    Object.keys(TASK_META).forEach(taskId => {
+      const done = grid.querySelectorAll('.task-btn.' + taskId + '.done').length;
+      const el = document.querySelector('[data-done="' + taskId + '"]');
+      if(el) el.textContent = done;
+    });
   }
 
   document.getElementById('applyBtn').addEventListener('click', () => {
@@ -272,6 +425,12 @@
   document.getElementById('resetBtn').addEventListener('click', () => {
     grid.querySelectorAll('.task-btn.done').forEach(el => el.classList.remove('done'));
     updateProgress();
+  });
+
+  toggles.forEach(t => {
+    t.addEventListener('change', () => {
+      buildGrid(parseInt(seatInput.value, 10));
+    });
   });
 
   const now = new Date();
