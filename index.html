@@ -20,89 +20,108 @@
     --ink: #1F332C;
     --ink-soft: #5B6E66;
     --line: #E3EFEA;
-    --shadow: 0 6px 0 rgba(0,0,0,0.06);
+    --shadow: 0 4px 0 rgba(0,0,0,0.06);
   }
   *{box-sizing:border-box;}
-  body{
+  html, body{
+    height:100%;
     margin:0;
-    min-height:100vh;
+    overflow:hidden;
+  }
+  body{
     background:var(--mint-bg);
     font-family:'Noto Sans TC', sans-serif;
     color:var(--ink);
-    padding:48px 40px 80px;
-    display:flex;
-    justify-content:center;
   }
   .layout{
-    width:100%;
-    max-width:1900px;
+    height:100vh;
+    width:100vw;
     display:flex;
-    gap:36px;
-    align-items:flex-start;
+    flex-direction:row;
+    gap:1.4vw;
+    padding:1.6vh 1.6vw;
   }
-  .main-panel{ flex:1; min-width:0; }
-  .page-header{ margin-bottom:30px; }
+  .main-panel{
+    flex:1;
+    min-width:0;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    gap:1.2vh;
+  }
+
+  .page-header{
+    flex-shrink:0;
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+  }
   h1{
     font-family:'Baloo 2', 'Noto Sans TC', sans-serif;
     font-weight:700;
-    font-size:56px;
-    margin:0 0 8px;
+    font-size:3.1vh;
+    margin:0;
     color:var(--mint-deep);
+    white-space:nowrap;
   }
-  .date{ font-size:24px; color:var(--ink-soft); }
+  .date{ font-size:1.5vh; color:var(--ink-soft); white-space:nowrap; }
 
-  .panel{
+  .bar{
+    flex-shrink:0;
     background:var(--mint-card);
-    border-radius:24px;
+    border-radius:1.4vh;
     box-shadow:var(--shadow);
-    padding:20px 26px;
-    margin-bottom:28px;
+    padding:1vh 1.4vw;
+    display:flex;
+    align-items:center;
+    gap:1.4vw;
+    flex-wrap:wrap;
   }
-  .panel-title{
-    font-family:'Baloo 2', sans-serif;
-    font-weight:700;
-    font-size:20px;
+  .bar-label{
+    font-size:1.4vh;
     color:var(--ink-soft);
-    margin-bottom:14px;
+    font-weight:500;
+    white-space:nowrap;
   }
   .task-toggles{
     display:flex;
-    gap:20px;
+    gap:0.9vw;
     flex-wrap:wrap;
   }
   .task-toggle{
     display:flex;
     align-items:center;
-    gap:10px;
-    font-size:20px;
+    gap:0.5vw;
+    font-size:1.5vh;
     cursor:pointer;
-    padding:8px 16px;
-    border-radius:16px;
+    padding:0.6vh 0.9vw;
+    border-radius:1vh;
     background:#F5F9F7;
     border:2px solid var(--line);
+    white-space:nowrap;
   }
   .task-toggle input{
-    width:22px;
-    height:22px;
+    width:1.8vh;
+    height:1.8vh;
     cursor:pointer;
   }
-  .task-toggle .emoji{ font-size:24px; }
+  .task-toggle .emoji{ font-size:1.8vh; }
 
   .toolbar{
     display:flex;
     align-items:center;
-    gap:16px;
-    flex-wrap:wrap;
-    font-size:20px;
+    gap:0.9vw;
+    font-size:1.5vh;
     color:var(--ink-soft);
+    flex-wrap:wrap;
   }
-  .toolbar label{ display:flex; align-items:center; gap:10px; }
+  .toolbar label{ display:flex; align-items:center; gap:0.5vw; white-space:nowrap; }
   .toolbar input[type=number]{
-    width:88px;
-    padding:10px 12px;
-    border-radius:12px;
+    width:5vh;
+    padding:0.6vh 0.6vw;
+    border-radius:0.8vh;
     border:2px solid var(--mint-pale);
-    font-size:20px;
+    font-size:1.5vh;
     font-family:inherit;
     text-align:center;
   }
@@ -112,92 +131,102 @@
     color:var(--mint-deep);
     font-family:'Noto Sans TC', sans-serif;
     font-weight:500;
-    font-size:18px;
-    padding:12px 26px;
-    border-radius:26px;
+    font-size:1.4vh;
+    padding:0.8vh 1.4vw;
+    border-radius:2vh;
     box-shadow:var(--shadow);
     cursor:pointer;
+    white-space:nowrap;
   }
   .toolbar button:active{ transform:translateY(2px); box-shadow:none; }
-  .toolbar .reset-btn{ color:var(--coral); margin-left:auto; }
+  .toolbar .reset-btn{ color:var(--coral); }
 
   .summary{
+    flex-shrink:0;
     display:flex;
-    gap:20px;
-    margin-bottom:32px;
+    gap:1vw;
     flex-wrap:wrap;
   }
   .summary-box{
     background:var(--mint-card);
-    border-radius:22px;
+    border-radius:1.4vh;
     box-shadow:var(--shadow);
-    padding:16px 26px;
+    padding:0.8vh 1.4vw;
     display:flex;
     align-items:center;
-    gap:16px;
-    font-size:20px;
+    gap:0.8vw;
+    font-size:1.5vh;
     color:var(--ink-soft);
+    white-space:nowrap;
   }
-  .summary-box .emoji{ font-size:32px; }
+  .summary-box .emoji{ font-size:2.2vh; }
   .summary-box .num{
     font-family:'Baloo 2', sans-serif;
     font-weight:700;
-    font-size:28px;
+    font-size:2vh;
   }
   .summary-box.tooth .num{ color:var(--mint-deep); }
   .summary-box.table .num{ color:var(--sky-deep); }
   .summary-box.rinse .num{ color:var(--sun-deep); }
 
+  .grid-wrapper{
+    flex:1;
+    min-height:0;
+    overflow:hidden;
+  }
   .grid{
+    height:100%;
+    width:100%;
     display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));
-    gap:24px;
+    gap:1vh;
   }
   .seat-card{
     background:var(--mint-card);
-    border-radius:28px;
+    border-radius:1.6vh;
     box-shadow:var(--shadow);
-    padding:22px 14px 18px;
     display:flex;
     flex-direction:column;
     align-items:center;
-    gap:16px;
+    justify-content:center;
+    gap:0.8vh;
+    padding:0.6vh;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
   }
   .seat-card .seat-num{
     font-family:'Baloo 2', sans-serif;
     font-weight:700;
-    font-size:28px;
+    font-size:1.9vh;
     color:var(--ink);
   }
   .task-row{
     display:flex;
-    gap:14px;
+    gap:0.7vh;
     flex-wrap:wrap;
     justify-content:center;
   }
   .task-btn{
-    width:78px;
-    height:78px;
-    border-radius:18px;
-    border:3px solid var(--line);
+    width:5.2vh;
+    height:5.2vh;
+    border-radius:1.1vh;
+    border:2.5px solid var(--line);
     background:#FBFDFC;
     cursor:pointer;
     display:flex;
     align-items:center;
     justify-content:center;
     padding:0;
-    transition:transform 0.12s ease;
     position:relative;
   }
-  .task-btn:active{ transform:translateY(3px); }
   .task-btn .icon{
-    width:44px;
-    height:44px;
+    width:60%;
+    height:60%;
     opacity:0.35;
   }
   .task-btn.done .icon{
     opacity:1;
-    animation:pop 0.35s cubic-bezier(.34,1.56,.64,1);
+    animation:pop 0.3s cubic-bezier(.34,1.56,.64,1);
   }
   .task-btn.tooth.done{ background:var(--mint-pale); border-color:var(--mint-deep); }
   .task-btn.table.done{ background:var(--sky-pale); border-color:var(--sky-deep); }
@@ -209,61 +238,43 @@
     100%{ transform:scale(1) rotate(0deg); opacity:1; }
   }
 
-  footer{
-    margin-top:40px;
-    text-align:center;
-    font-size:18px;
-    color:var(--ink-soft);
-  }
-
   .board-panel{
-    width:400px;
+    width:20vw;
     flex-shrink:0;
+    height:100%;
     background:#FFFDF3;
-    border-radius:28px;
+    border-radius:1.6vh;
     box-shadow:var(--shadow);
-    padding:26px 24px;
+    padding:1.6vh 1.4vw;
     display:flex;
     flex-direction:column;
-    min-height:520px;
   }
   .board-title{
+    flex-shrink:0;
     display:flex;
     align-items:center;
-    gap:10px;
+    gap:0.6vw;
     font-family:'Baloo 2', sans-serif;
     font-weight:700;
-    font-size:26px;
+    font-size:2vh;
     color:var(--sun-deep);
-    margin-bottom:16px;
+    margin-bottom:1vh;
   }
-  .board-title .emoji{ font-size:28px; }
+  .board-title .emoji{ font-size:2.2vh; }
   .board-textarea{
     flex:1;
+    min-height:0;
     width:100%;
-    min-height:440px;
-    resize:vertical;
+    resize:none;
     border:none;
     background:transparent;
     font-family:'Noto Sans TC', sans-serif;
-    font-size:24px;
+    font-size:2vh;
     line-height:1.7;
     color:var(--ink);
     outline:none;
   }
   .board-textarea::placeholder{ color:#C9BE9A; }
-
-  @media (max-width:1100px){
-    .layout{ flex-direction:column; }
-    .board-panel{ width:100%; min-height:220px; }
-    .board-textarea{ min-height:160px; }
-  }
-  @media (max-width:900px){
-    h1{ font-size:36px; }
-    .grid{ grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); }
-    .task-btn{ width:60px; height:60px; }
-    .task-btn .icon{ width:34px; height:34px; }
-  }
 </style>
 </head>
 <body>
@@ -275,8 +286,8 @@
       <div class="date" id="today"></div>
     </div>
 
-    <div class="panel">
-      <div class="panel-title">今天要完成的項目</div>
+    <div class="bar">
+      <span class="bar-label">今天要完成：</span>
       <div class="task-toggles">
         <label class="task-toggle">
           <input type="checkbox" data-toggle-task="tooth" checked>
@@ -291,10 +302,7 @@
           <span class="emoji">🥤</span>漱口
         </label>
       </div>
-    </div>
-
-    <div class="panel">
-      <div class="toolbar">
+      <div class="toolbar" style="margin-left:auto;">
         <label>班級人數
           <input type="number" id="seatInput" min="1" max="60" value="16">
         </label>
@@ -318,9 +326,9 @@
       </div>
     </div>
 
-    <div class="grid" id="grid"></div>
-
-    <footer>點一下座號卡片上的按鈕切換完成狀態，上方可以勾選今天需要完成哪些項目</footer>
+    <div class="grid-wrapper">
+      <div class="grid" id="grid"></div>
+    </div>
   </div>
 
   <div class="board-panel">
@@ -362,12 +370,30 @@
   };
 
   const grid = document.getElementById('grid');
+  const gridWrapper = document.querySelector('.grid-wrapper');
   const seatInput = document.getElementById('seatInput');
   const todayEl = document.getElementById('today');
   const toggles = document.querySelectorAll('[data-toggle-task]');
 
   function getActiveTasks(){
     return Array.from(toggles).filter(t => t.checked).map(t => t.dataset.toggleTask);
+  }
+
+  function computeGridLayout(n){
+    const w = gridWrapper.clientWidth || 800;
+    const h = gridWrapper.clientHeight || 500;
+    // target card aspect ratio ~ 0.95 (near square)
+    const cardAspect = 0.95;
+    let cols = Math.max(1, Math.round(Math.sqrt(n * (w / h) * cardAspect)));
+    let rows = Math.ceil(n / cols);
+    // try to reduce excess empty cells by nudging cols
+    let best = { cols, rows, waste: cols * rows - n };
+    for(let c = Math.max(1, cols - 3); c <= cols + 3; c++){
+      const r = Math.ceil(n / c);
+      const waste = c * r - n;
+      if(waste < best.waste){ best = { cols: c, rows: r, waste }; }
+    }
+    return best;
   }
 
   function buildGrid(n){
@@ -391,6 +417,9 @@
       });
       grid.appendChild(card);
     }
+    const layout = computeGridLayout(n);
+    grid.style.gridTemplateColumns = `repeat(${layout.cols}, 1fr)`;
+    grid.style.gridTemplateRows = `repeat(${layout.rows}, 1fr)`;
     updateSummaryVisibility(activeTasks);
     updateTotals(n);
     updateProgress();
@@ -431,6 +460,12 @@
     t.addEventListener('change', () => {
       buildGrid(parseInt(seatInput.value, 10));
     });
+  });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => buildGrid(parseInt(seatInput.value, 10)), 150);
   });
 
   const now = new Date();
