@@ -117,13 +117,19 @@
   }
   .toolbar label{ display:flex; align-items:center; gap:0.5vw; white-space:nowrap; }
   .toolbar input[type=number]{
-    width:5vh;
-    padding:0.6vh 0.6vw;
+    width:9vh;
+    padding:0.6vh 0.4vh;
     border-radius:0.8vh;
     border:2px solid var(--mint-pale);
-    font-size:1.5vh;
+    font-size:1.7vh;
     font-family:inherit;
     text-align:center;
+    -moz-appearance:textfield;
+  }
+  .toolbar input[type=number]::-webkit-outer-spin-button,
+  .toolbar input[type=number]::-webkit-inner-spin-button{
+    -webkit-appearance:none;
+    margin:0;
   }
   .toolbar button{
     border:none;
