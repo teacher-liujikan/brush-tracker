@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>潔牙&amp;擦桌子&amp;漱口檢查表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 教室午餐後的熱鬧時光，像漫畫一樣開心
+   IDEA: 一格一格的漫畫框，每格坐著一位黏土風 3D 小朋友
+   PICTURE: 16 位小朋友坐在書桌前，完成任務就變身：亮白牙齒、閃亮桌面、高舉漱口杯
+   COLOUR and TYPE: 薄荷綠底、天空藍、陽光黃；Huninn 圓體當漫畫字，Baloo 2 當數字
+   LAYOUT: 教室大電視一頁看完，4×4 漫畫格，按鈕放在每格下半部 */
+  :root{
+    --bg:#E6F5EE; --card:#FFFFFF; --ink:#1F2B27; --soft:#5B6E66; --line:#D9ECE3;
+    --mint:#1E8A6E; --mint-pale:#CDEEE1; --sky:#2277B8; --sky-pale:#D6ECF9;
+    --sun:#C77B12; --sun-pale:#FBE7C6; --coral:#FF6B4A; --pop:#FFD23F;
+    --shadow:0 0.5vh 0 rgba(31,43,39,.10);
+  }
+  *{box-sizing:border-box;min-width:0}
+  html,body{height:100%;margin:0;overflow:hidden}
+  body{
+    background:var(--bg) radial-gradient(rgba(30,138,110,.10) 1.2px, transparent 1.4px) 0 0/22px 22px;
+    font-family:'Noto Sans TC',sans-serif;color:var(--ink);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .layout{height:100vh;width:100vw;display:flex;gap:1.2vw;padding:1.4vh 1.4vw}
+  .main{flex:1;height:100%;display:flex;flex-direction:column;gap:1vh}
+  .head{display:flex;align-items:center;gap:1.2vw;flex-wrap:wrap}
+  h1{font-family:'Huninn','Noto Sans TC',sans-serif;font-size:3.4vh;margin:0;color:var(--mint);white-space:nowrap;
+     text-shadow:0 .3vh 0 #fff, 0 .6vh 0 rgba(30,138,110,.18)}
+  .date{font-size:1.6vh;color:var(--soft);white-space:nowrap}
+  .sum{display:flex;gap:.7vw;margin-left:auto;flex-wrap:wrap}
+  .sum div{background:#fff;border-radius:3vh;padding:.5vh 1.1vw;box-shadow:var(--shadow);font-size:1.6vh;white-space:nowrap;display:flex;align-items:center;gap:.4vw}
+  .sum b{font-family:'Baloo 2',sans-serif;font-size:2.3vh;line-height:1}
+  .sum .tooth b{color:var(--mint)} .sum .table b{color:var(--sky)} .sum .rinse b{color:var(--sun)}
+
+  .bar{background:#fff;border-radius:1.4vh;box-shadow:var(--shadow);padding:.8vh 1.2vw;display:flex;align-items:center;gap:1vw;flex-wrap:wrap;font-size:1.6vh}
+  .bar .lbl{color:var(--soft);font-weight:500;white-space:nowrap}
+  .tg{display:flex;align-items:center;gap:.4vw;cursor:pointer;padding:.5vh .8vw;border-radius:1vh;background:#F4FAF7;border:2px solid var(--line);white-space:nowrap}
+  .tg input{width:2vh;height:2vh;accent-color:var(--mint)}
+  .tools{display:flex;align-items:center;gap:.7vw;margin-left:auto;color:var(--soft);flex-wrap:wrap}
+  .tools label{display:flex;align-items:center;gap:.4vw;white-space:nowrap}
+  .tools input{width:8vh;padding:.5vh;border-radius:.8vh;border:2px solid var(--mint-pale);font:inherit;font-size:1.8vh;text-align:center}
+  .tools button{border:0;background:#F4FAF7;color:var(--mint);font:500 1.6vh 'Noto Sans TC',sans-serif;padding:.8vh 1.2vw;border-radius:2vh;box-shadow:var(--shadow);cursor:pointer;white-space:nowrap}
+  .tools button:active{transform:translateY(2px);box-shadow:none}
+  .tools .reset{color:var(--coral)}
+  .tools .confirm{display:flex;gap:.5vw;align-items:center;color:var(--coral)}
+
+  .gw{flex:1;min-height:0}
+  .grid{height:100%;display:grid;gap:1vh}
+
+  /* ---------- 漫畫格 ---------- */
+  .seat{
+    position:relative;container-type:size;overflow:hidden;
+    background:linear-gradient(180deg,#F3FBFF 0%,#FFFFFF 62%);
+    border:.35vh solid #1F2B27;border-radius:1.6vh;
+    box-shadow:.5vh .6vh 0 rgba(31,43,39,.85);
+    display:flex;flex-direction:column;align-items:center;
+    transition:transform .25s;
+  }
+  .seat::before{ /* 漫畫放射光 */
+    content:"";position:absolute;inset:-40%;z-index:0;opacity:0;
+    background:repeating-conic-gradient(from 0deg, #FFE27A 0 7deg, #FFF6CF 7deg 14deg);
+    transition:opacity .3s;
+  }
+  .seat::after{ /* 網點 */
+    content:"";position:absolute;inset:0;z-index:0;opacity:0;
+    background:radial-gradient(rgba(255,107,74,.28) 1.3px,transparent 1.6px) 0 0/9px 9px;
+    -webkit-mask:radial-gradient(circle at 50% 45%, transparent 40%, #000 75%);
+            mask:radial-gradient(circle at 50% 45%, transparent 40%, #000 75%);
+    transition:opacity .3s;
+  }
+  .seat.all::before{opacity:1;animation:spin 18s linear infinite}
+  .seat.all::after{opacity:1}
+  .seat.all{animation:boing .5s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes boing{0%{transform:scale(.92)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+
+  .num{position:absolute;left:3cqw;top:2.5cqh;z-index:3;font-family:'Baloo 2',sans-serif;font-weight:800;
+       font-size:clamp(12px,11cqmin,40px);line-height:1;color:#fff;background:#1F2B27;border-radius:99px;
+       min-width:1.7em;height:1.7em;display:grid;place-items:center;padding:0 .3em;box-shadow:0 .25em 0 rgba(0,0,0,.15)}
+  .kid{position:relative;z-index:1;flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:flex-end;padding-top:2cqh}
+  .kid svg{height:100%;max-width:100%;overflow:visible;filter:drop-shadow(0 1.2cqh 0 rgba(31,43,39,.10))}
+
+  .btns{position:relative;z-index:2;display:flex;gap:3cqw;justify-content:center;padding:2cqh 0 3cqh}
+  .tb{width:min(25cqw,19cqh);aspect-ratio:1;border-radius:22%;border:.3vh solid var(--line);background:#FBFDFC;cursor:pointer;
+      display:grid;place-items:center;padding:0;box-shadow:0 .5vh 0 rgba(31,43,39,.10);touch-action:manipulation}
+  .tb svg{opacity:.35}
+  .tb:active{transform:translateY(2px);box-shadow:none}
+  .tb.on svg{opacity:1;animation:pop .3s cubic-bezier(.34,1.56,.64,1)}
+  .tb.tooth.on{background:var(--mint-pale);border-color:var(--mint)}
+  .tb.table.on{background:var(--sky-pale);border-color:var(--sky)}
+  .tb.rinse.on{background:var(--sun-pale);border-color:var(--sun)}
+  .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;gap:4%}
+  .tb span{font-size:clamp(10px,4.2cqmin,22px);font-weight:700;color:var(--soft);line-height:1.1}
+  .tb.on span{color:var(--ink)}
+  .tb svg{width:44%;height:auto;flex:none}
+  .grid.wide{
+    --w:1}
+  .grid.wide .seat{flex-direction:row;align-items:stretch}
+  .grid.wide .kid{flex:0 0 48%;padding:4cqh 0 1cqh 2cqw}
+  .grid.wide .btns{flex:1;align-items:flex-end;padding:0 3cqw 7cqh 0;gap:2.5cqw}
+  .grid.wide .tb{width:min(16.5cqw,52cqh)}
+  .grid.wide .tb span{font-size:clamp(11px,7cqh,22px)}
+  .grid.wide .num{font-size:clamp(14px,13cqh,56px)}
+  .grid.wide .badge{font-size:clamp(14px,14cqh,56px)}
+  .grid.wide .fx{left:25%;font-size:clamp(16px,17cqh,64px)}
+  @keyframes pop{0%{transform:scale(.3) rotate(-15deg);opacity:0}70%{transform:scale(1.15) rotate(4deg);opacity:1}100%{transform:none}}
+
+  /* 完成徽章 */
+  .badge{position:absolute;right:2cqw;top:2cqh;z-index:4;font-family:'Huninn',sans-serif;font-size:clamp(12px,11cqmin,42px);
+         color:#fff;background:var(--coral);padding:.15em .5em .2em;transform:rotate(8deg) scale(0);
+         clip-path:polygon(0 12%,10% 0,22% 10%,36% 0,50% 9%,64% 0,78% 10%,90% 0,100% 12%,96% 50%,100% 88%,90% 100%,78% 90%,64% 100%,50% 91%,36% 100%,22% 90%,10% 100%,0 88%,4% 50%);
+         text-shadow:0 .08em 0 rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+  .seat.all .badge{transform:rotate(8deg) scale(1)}
+
+  /* 跳出來的漫畫字 */
+  .fx{position:absolute;z-index:5;left:50%;top:30%;pointer-events:none;font-family:'Huninn',sans-serif;
+      font-size:clamp(14px,14cqmin,52px);white-space:nowrap;color:#fff;
+      -webkit-text-stroke:.12em #1F2B27;paint-order:stroke fill;animation:fx 1.3s ease-out forwards}
+  .fx.tooth{color:#7CF0C8}.fx.table{color:#8FD3FF}.fx.rinse{color:#FFD23F}
+  @keyframes fx{0%{transform:translate(-50%,10%) scale(.3) rotate(-10deg);opacity:0}
+    20%{transform:translate(-50%,-20%) scale(1.15) rotate(4deg);opacity:1}
+    70%{transform:translate(-50%,-40%) scale(1) rotate(-2deg);opacity:1}
+    100%{transform:translate(-50%,-80%) scale(.95);opacity:0}}
+
+  /* ---------- 小朋友的變身 ---------- */
+  .kid .t-on,.kid .d-on,.kid .r-on{display:none}
+  .seat.s-tooth .t-off{display:none} .seat.s-tooth .t-on{display:inline}
+  .seat.s-table .d-off{display:none} .seat.s-table .d-on{display:inline}
+  .seat.s-rinse .r-off{display:none} .seat.s-rinse .r-on{display:inline}
+  .tw{transform-box:fill-box;transform-origin:center;animation:tw 1.4s ease-in-out infinite}
+  .tw.b{animation-delay:.45s}.tw.c{animation-delay:.9s}
+  @keyframes tw{0%,100%{transform:scale(.4) rotate(0);opacity:.3}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+  .sweep{animation:sweep 2.4s ease-in-out infinite}
+  @keyframes sweep{0%{transform:translateX(-90px)}60%,100%{transform:translateX(130px)}}
+  .bub{animation:bub 1.6s ease-in infinite}.bub.b{animation-delay:.5s}.bub.c{animation-delay:1s}
+  @keyframes bub{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-12px);opacity:0}}
+  .armup{transform-box:fill-box;transform-origin:20% 100%;animation:wave .5s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes wave{0%{transform:rotate(30deg) scale(.8)}100%{transform:none}}
+
+  @media (prefers-reduced-motion:reduce){
+    .seat.all::before,.tw,.sweep,.bub,.fx,.seat.all,.armup,.tb.on svg{animation:none!important}
+    .fx{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="main">
+    <div class="head">
+      <h1>潔牙&amp;擦桌子&amp;漱口檢查表</h1>
+      <div class="date" id="today"></div>
+      <div class="sum">
+        <div class="tooth" data-sum="tooth">🦷 <b data-done="tooth">0</b>/<span data-total>16</span> 潔牙</div>
+        <div class="table" data-sum="table">🧽 <b data-done="table">0</b>/<span data-total>16</span> 擦桌子</div>
+        <div class="rinse" data-sum="rinse">🥤 <b data-done="rinse">0</b>/<span data-total>16</span> 漱口</div>
+      </div>
+    </div>
+
+    <div class="bar">
+      <span class="lbl">今天要完成：</span>
+      <label class="tg"><input type="checkbox" data-toggle="tooth" checked>🦷 潔牙</label>
+      <label class="tg"><input type="checkbox" data-toggle="table" checked>🧽 擦桌子</label>
+      <label class="tg"><input type="checkbox" data-toggle="rinse" checked>🥤 漱口</label>
+      <div class="tools">
+        <label>班級人數 <input type="number" id="seatInput" min="1" max="60" value="16" inputmode="numeric"></label>
+        <button id="applyBtn">套用</button>
+        <span id="resetBox"></span>
+      </div>
+    </div>
+
+    <div class="gw" id="gw"><div class="grid" id="grid"></div></div>
+  </div>
+
+</div>
+
+<script>
+{
+const TASKS = ['tooth','table','rinse'];
+const LABEL = {tooth:'潔牙', table:'擦桌子', rinse:'漱口'};
+const FX = {tooth:['亮晶晶！','牙齒好白！','閃閃發亮！'], table:['閃亮亮！','乾乾淨淨！','好乾淨！'], rinse:['咕嚕嚕！','漱好了！','清爽！']};
+const ICONS = {
+  tooth:'<svg viewBox="0 0 48 48"><path d="M24 6c-6 0-9 3-9 3-4 0-7 3-7 8 0 6 2 10 3 15 1 4 2 8 5 8 4 0 3-9 8-9s4 9 8 9c3 0 4-4 5-8 1-5 3-9 3-15 0-5-3-8-7-8 0 0-3-3-9-3z" fill="#F4FBF8" stroke="#1E8A6E" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="19" cy="17" rx="2.4" ry="3.2" fill="#CDEEE1"/></svg>',
+  table:'<svg viewBox="0 0 48 48"><rect x="7" y="18" width="34" height="6" rx="2" fill="#F0FAFF" stroke="#2277B8" stroke-width="2.5"/><rect x="11" y="24" width="4" height="14" rx="1.5" fill="#2277B8"/><rect x="33" y="24" width="4" height="14" rx="1.5" fill="#2277B8"/><path d="M6 10l3 3M9 10l-3 3M39 8l3 3M42 8l-3 3M22 6l2.5 2.5M24.5 6L22 8.5" stroke="#2277B8" stroke-width="2" stroke-linecap="round"/></svg>',
+  rinse:'<svg viewBox="0 0 48 48"><path d="M13 14h22l-3 24a3 3 0 0 1-3 2.6H19a3 3 0 0 1-3-2.6L13 14z" fill="#FFF8EA" stroke="#C77B12" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 14h26" stroke="#C77B12" stroke-width="2.5" stroke-linecap="round"/><path d="M17 23c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0" stroke="#C77B12" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
+};
+
+/* 16 位小朋友的長相（超過 16 人就輪流換搭配） */
+const SKIN = ['#F8D5B5','#F2C59C','#ECB88E','#F6CDA9','#E5AE85'];
+const HAIR = ['#2A2220','#3B2A22','#1E1A19','#4A3326','#5C3B28'];
+const BOY = ['short','spiky','part','curly','mop','short','part','spiky'];
+const GIRL = ['pig','bob','pony','bun','long','bob','pig','pony'];
+const BOY_SHIRT = ['#6EC3E6','#86D39A','#FFC94D','#7FAEF0','#FF9478','#AE9AF0','#F2B066','#5FC9B6'];
+const GIRL_SHIRT = ['#F59AB0','#AE9AF0','#FFC94D','#FF9478','#86D39A','#6EC3E6','#F7B5D6','#F2B066'];
+
+const sh = (hex, a) => { // 調亮(+)或調暗(-)
+  const n = parseInt(hex.slice(1),16); let r=n>>16, g=n>>8&255, b=n&255;
+  const f = v => Math.max(0,Math.min(255,Math.round(a>0 ? v+(255-v)*a : v*(1+a))));
+  return '#'+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
+};
+const star = (x,y,r,cls,fill='#fff') => `<path class="tw ${cls}" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="${fill}" stroke="#F5B800" stroke-width=".6"/>`;
+
+function look(i){
+  // 1–8 號男生、9–16 號女生；17 號以後男女輪流
+  const k = i-1, boy = i <= 8 || (i > 16 && i % 2 === 1), j = i <= 16 ? k % 8 : Math.floor((i-17)/2) + 3;
+  return { boy, skin:SKIN[(k*3)%5], hair:HAIR[(k*2)%5], shirt:(boy?BOY_SHIRT:GIRL_SHIRT)[j%8], style:(boy?BOY:GIRL)[j%8] };
+}
+
+function hairParts(st, id){
+  const H = `url(#h${id})`;
+  const cap = `<path d="M35 48C33 24 48 17 60 17C74 17 88 24 85 48C83 40 80 36 76 34C70 38 60 37 52 34C46 36 40 40 35 48Z" fill="${H}"/>`;
+  const shine = `<path d="M45 24Q53 19 62 20" stroke="#fff" stroke-opacity=".35" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  let back='', front='';
+  switch(st){
+    case 'short': front = cap; break;
+    case 'part': front = `<path d="M35 48C33 24 48 17 60 17C74 17 88 24 85 48C84 40 80 35 74 32C66 34 54 32 46 26C42 32 38 38 35 48Z" fill="${H}"/><path d="M47 25Q58 32 74 31" stroke="#000" stroke-opacity=".18" stroke-width="1.2" fill="none"/>`; break;
+    case 'mop':  front = `<path d="M34 48C32 22 48 16 60 16C74 16 89 22 86 48C84 42 80 38 76 37C72 40 68 38 66 36C62 39 56 39 53 36C50 39 44 39 42 37C38 39 36 43 34 48Z" fill="${H}"/>`; break;
+    case 'pig':  back = `<circle cx="31" cy="44" r="9" fill="${H}"/><circle cx="89" cy="44" r="9" fill="${H}"/>`;
+                 front = cap + `<circle cx="37" cy="38" r="3" fill="#FF6B9A"/><circle cx="83" cy="38" r="3" fill="#FF6B9A"/>`; break;
+    case 'bob':  front = `<path d="M33 52C30 22 46 16 60 16C76 16 90 22 87 52L87 66C84 68 81 66 81 60L81 44C76 36 66 33 60 36C54 33 44 36 39 44L39 60C39 66 36 68 33 66Z" fill="${H}"/>`; break;
+    case 'spiky':front = `<path d="M35 48C33 30 38 22 42 20L44 11L50 18L56 9L62 17L69 10L72 19L80 15L79 24C86 30 87 40 85 48C82 40 76 35 70 35C64 38 56 38 50 35C44 36 38 40 35 48Z" fill="${H}"/>`; break;
+    case 'bun':  back = `<circle cx="41" cy="20" r="8" fill="${H}"/><circle cx="79" cy="20" r="8" fill="${H}"/>`;
+                 front = cap + `<rect x="36" y="25" width="10" height="3" rx="1.5" fill="#FFC94D" transform="rotate(-30 41 26)"/><rect x="74" y="25" width="10" height="3" rx="1.5" fill="#FFC94D" transform="rotate(30 79 26)"/>`; break;
+    case 'pony': back = `<path d="M80 28C98 28 100 54 91 68C89 56 86 44 79 40Z" fill="${H}"/>`;
+                 front = cap + `<circle cx="84" cy="31" r="3.2" fill="#6EC3E6"/>`; break;
+    case 'curly':front = `<g fill="${H}"><circle cx="38" cy="38" r="8"/><circle cx="44" cy="27" r="9"/><circle cx="56" cy="21" r="10"/><circle cx="68" cy="21" r="10"/><circle cx="78" cy="28" r="9"/><circle cx="83" cy="39" r="7"/></g>` + cap; break;
+    case 'long': back = `<path d="M33 48C30 22 90 22 87 48L90 86L30 86Z" fill="${H}"/>`;
+                 front = `<path d="M35 48C33 24 48 17 60 17C74 17 88 24 85 48C82 38 74 33 66 33L60 38L54 33C46 33 38 38 35 48Z" fill="${H}"/>`; break;
+  }
+  return {back, front: front + shine};
+}
+
+function kidSVG(i){
+  const L = look(i), id = 'k'+i, hp = hairParts(L.style, id);
+  return `<svg viewBox="0 -6 120 126" aria-hidden="true">
+  <defs>
+    <radialGradient id="s${id}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="${sh(L.skin,.35)}"/><stop offset=".6" stop-color="${L.skin}"/><stop offset="1" stop-color="${sh(L.skin,-.18)}"/></radialGradient>
+    <radialGradient id="h${id}" cx="38%" cy="25%" r="80%"><stop offset="0" stop-color="${sh(L.hair,.35)}"/><stop offset=".55" stop-color="${L.hair}"/><stop offset="1" stop-color="${sh(L.hair,-.35)}"/></radialGradient>
+    <radialGradient id="c${id}" cx="40%" cy="20%" r="85%"><stop offset="0" stop-color="${sh(L.shirt,.4)}"/><stop offset=".6" stop-color="${L.shirt}"/><stop offset="1" stop-color="${sh(L.shirt,-.25)}"/></radialGradient>
+    <linearGradient id="dt${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9C08E"/><stop offset="1" stop-color="#D4A26B"/></linearGradient>
+    <linearGradient id="dg${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1D6"/><stop offset=".5" stop-color="#F3CF97"/><stop offset="1" stop-color="#E2B172"/></linearGradient>
+    <linearGradient id="df${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98F55"/><stop offset="1" stop-color="#A9713D"/></linearGradient>
+    <linearGradient id="cup${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#E4F4FF"/><stop offset="1" stop-color="#B9DDF5"/></linearGradient>
+    <clipPath id="cl${id}"><path d="M14 90L106 90L114 102L6 102Z"/></clipPath>
+  </defs>
+  <ellipse cx="60" cy="116" rx="52" ry="4" fill="#1F2B27" opacity=".08"/>
+  ${hp.back}
+  <path d="M36 100C36 78 45 69 60 69C75 69 84 78 84 100Z" fill="url(#c${id})"/>
+  <path d="M53 69L60 77L67 69" fill="#fff" stroke="${sh(L.shirt,-.3)}" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="54" y="62" width="12" height="9" rx="3" fill="${sh(L.skin,-.12)}"/>
+  <circle cx="36" cy="49" r="5.5" fill="url(#s${id})"/><circle cx="84" cy="49" r="5.5" fill="url(#s${id})"/>
+  <circle cx="60" cy="46" r="24" fill="url(#s${id})"/>
+  <ellipse cx="50" cy="35" rx="9" ry="5" fill="#fff" opacity=".28" transform="rotate(-20 50 35)"/>
+  ${hp.front}
+  ${L.boy ? '<path d="M47.5 43.5Q51 42 54.5 43.5M65.5 43.5Q69 42 72.5 43.5" stroke="#1F2B27" stroke-opacity=".55" stroke-width="1.4" fill="none" stroke-linecap="round"/>' : ''}
+  <ellipse cx="46" cy="57" rx="4.2" ry="2.6" fill="#FF8FA3" opacity=".45"/><ellipse cx="74" cy="57" rx="4.2" ry="2.6" fill="#FF8FA3" opacity=".45"/>
+  <g class="t-off">
+    <ellipse cx="51" cy="50" rx="2.7" ry="3.5" fill="#1F2B27"/><ellipse cx="69" cy="50" rx="2.7" ry="3.5" fill="#1F2B27"/>
+    <circle cx="52" cy="48.6" r="1" fill="#fff"/><circle cx="70" cy="48.6" r="1" fill="#fff"/>
+    ${L.boy ? '' : '<path d="M48.6 49.2L46.4 48.3M71.4 49.2L73.6 48.3" stroke="#1F2B27" stroke-width="1.1" stroke-linecap="round"/>'}
+    <path d="M55.5 59Q60 62.5 64.5 59" stroke="#7A3B2E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </g>
+  <g class="t-on">
+    <path d="M47 51Q51 45.5 55 51M65 51Q69 45.5 73 51" stroke="#1F2B27" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M49.5 56.5Q60 56 70.5 56.5Q69 69 60 69Q51 69 49.5 56.5Z" fill="#B83A3A"/>
+    <path d="M50.5 57.2Q60 56.6 69.5 57.2L68.8 61.3Q60 62.3 51.2 61.3Z" fill="#fff"/>
+    <path d="M55 57V61.6M60 56.9V62M65 57V61.6" stroke="#D9E6EE" stroke-width=".8"/>
+    <ellipse cx="62" cy="66" rx="4.5" ry="2.4" fill="#FF8A8A"/>
+    <path d="M53 58.3L56 58.1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".9"/>
+    ${star(76,60,4.5,'a')}${star(44,63,3.2,'b')}${star(68,54.5,2.6,'c')}
+  </g>
+  <path d="M14 90L106 90L114 102L6 102Z" fill="url(#dt${id})"/>
+  <g class="d-on">
+    <path d="M14 90L106 90L114 102L6 102Z" fill="url(#dg${id})"/>
+    <g clip-path="url(#cl${id})"><path class="sweep" d="M20 88L32 88L22 104L10 104Z M36 88L40 88L30 104L26 104Z" fill="#fff" opacity=".9"/></g>
+    <path d="M14 90L106 90L114 102L6 102Z" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+    ${star(16,82,6.5,'a','#FFF6B0')}${star(104,84,6,'b','#FFF6B0')}${star(60,97,4,'c')}${star(92,97,3.8,'a')}${star(28,97,3.8,'b')}
+  </g>
+  <rect x="6" y="102" width="108" height="14" rx="2" fill="url(#df${id})"/>
+  <path d="M10 104H110" stroke="#fff" stroke-opacity=".25" stroke-width="1.2"/>
+  <path d="M43 76Q35 86 42 93" stroke="url(#c${id})" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <ellipse cx="44" cy="94" rx="6" ry="4.2" fill="url(#s${id})"/>
+  <g class="r-off">
+    <path d="M77 76Q85 86 78 93" stroke="url(#c${id})" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <ellipse cx="76" cy="94" rx="6" ry="4.2" fill="url(#s${id})"/>
+  </g>
+  <g class="r-on"><g class="armup">
+    <path d="M78 76Q95 70 96 46" stroke="url(#c${id})" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M86 16L106 16L103 40Q96 43 89 40Z" fill="url(#cup${id})" stroke="#4A90C2" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M87 24L105 24L103 40Q96 43 89 40Z" fill="#6FCBF2" opacity=".7"/>
+    <path d="M90 19L91.5 37" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    <ellipse cx="96" cy="42" rx="7.5" ry="5.5" fill="url(#s${id})"/>
+    <circle class="bub" cx="92" cy="10" r="2" fill="#BDE7FB" stroke="#4A90C2" stroke-width=".6"/>
+    <circle class="bub b" cx="99" cy="7" r="2.6" fill="#BDE7FB" stroke="#4A90C2" stroke-width=".6"/>
+    <circle class="bub c" cx="104" cy="11" r="1.6" fill="#BDE7FB" stroke="#4A90C2" stroke-width=".6"/>
+    ${star(112,22,4,'a','#FFF6B0')}${star(82,12,3,'c','#FFF6B0')}
+  </g></g>
+</svg>`;
+}
+
+/* ---------- 狀態 ---------- */
+const KEY = 'brush-tracker-v2';
+let S = {n:16, active:{tooth:true,table:true,rinse:true}, done:{tooth:[],table:[],rinse:[]}};
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.n) S = Object.assign(S, o); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+
+const grid = document.getElementById('grid'), gw = document.getElementById('gw');
+const seatInput = document.getElementById('seatInput');
+const active = () => TASKS.filter(t => S.active[t]);
+
+function layout(n){
+  const best = {c: Math.ceil(Math.sqrt(n))}; // 16 人就是 4×4
+  grid.style.gridTemplateColumns = `repeat(${best.c},minmax(0,1fr))`;
+  const r = Math.ceil(n/best.c);
+  grid.style.gridTemplateRows = `repeat(${r},minmax(0,1fr))`;
+  const W = gw.clientWidth || 900, H = gw.clientHeight || 600;
+  grid.classList.toggle('wide', (W/best.c) / (H/r) > 1.3);
+}
+
+function paint(card){
+  const i = +card.dataset.seat, act = active();
+  TASKS.forEach(t => card.classList.toggle('s-'+t, S.active[t] && S.done[t].includes(i)));
+  card.classList.toggle('all', act.length > 0 && act.every(t => S.done[t].includes(i)));
+  card.querySelectorAll('.tb').forEach(b => {
+    const on = S.done[b.dataset.t].includes(i);
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+  });
+}
+
+function build(){
+  const act = active();
+  grid.innerHTML = Array.from({length:S.n}, (_,k) => {
+    const i = k+1;
+    return `<div class="seat" data-seat="${i}">
+      <div class="num">${i}</div><div class="badge">完成！</div>
+      <div class="kid">${kidSVG(i)}</div>
+      <div class="btns">${act.map(t => `<button class="tb ${t}" data-t="${t}" aria-label="${i} 號${LABEL[t]}">${ICONS[t]}<span>${LABEL[t]}</span></button>`).join('')}</div>
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('.seat').forEach(paint);
+  layout(S.n);
+  document.querySelectorAll('[data-sum]').forEach(el => el.style.display = S.active[el.dataset.sum] ? '' : 'none');
+  document.querySelectorAll('[data-total]').forEach(el => el.textContent = S.n);
+  count();
+}
+
+function count(){
+  TASKS.forEach(t => document.querySelector(`[data-done="${t}"]`).textContent = S.done[t].filter(i => i <= S.n).length);
+}
+
+function burst(card, t){
+  const w = FX[t][Math.floor(Math.random()*FX[t].length)];
+  const el = document.createElement('div');
+  el.className = 'fx '+t; el.textContent = w;
+  card.appendChild(el);
+  setTimeout(() => el.remove(), 1400);
+}
+
+grid.addEventListener('click', e => {
+  const b = e.target.closest('.tb'); if (!b) return;
+  const card = b.closest('.seat'), i = +card.dataset.seat, t = b.dataset.t, list = S.done[t];
+  const k = list.indexOf(i);
+  if (k >= 0) list.splice(k,1); else { list.push(i); burst(card, t); }
+  const wasAll = card.classList.contains('all');
+  paint(card);
+  if (!wasAll && card.classList.contains('all')) { card.style.animation='none'; card.offsetWidth; card.style.animation=''; }
+  count(); save();
+});
+
+document.getElementById('applyBtn').addEventListener('click', () => {
+  let n = parseInt(seatInput.value,10); if (!(n>=1)) n = 1; if (n>60) n = 60;
+  seatInput.value = n; S.n = n; save(); build();
+});
+
+const resetBox = document.getElementById('resetBox');
+function showReset(){
+  resetBox.innerHTML = '<button class="reset" id="resetBtn">全部清空</button>';
+  document.getElementById('resetBtn').onclick = () => {
+    resetBox.innerHTML = '<span class="confirm">清掉全部勾勾？<button class="reset" id="yes">清空</button><button id="no">取消</button></span>';
+    document.getElementById('yes').onclick = () => { S.done = {tooth:[],table:[],rinse:[]}; save(); build(); showReset(); };
+    document.getElementById('no').onclick = showReset;
+  };
+}
+showReset();
+
+document.querySelectorAll('[data-toggle]').forEach(c => {
+  c.checked = S.active[c.dataset.toggle];
+  c.addEventListener('change', () => { S.active[c.dataset.toggle] = c.checked; save(); build(); });
+});
+
+
+seatInput.value = S.n;
+document.getElementById('today').textContent = new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+
+let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => layout(S.n), 100); }).observe(gw);
+build();
+}
+</script>
+</body>
+</html>
