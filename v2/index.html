@@ -110,6 +110,11 @@
   .grid.wide .fx{left:25%;font-size:clamp(16px,17cqh,64px)}
   @keyframes pop{0%{transform:scale(.3) rotate(-15deg);opacity:0}70%{transform:scale(1.15) rotate(4deg);opacity:1}100%{transform:none}}
 
+  .av{position:relative;height:100%;aspect-ratio:1;max-width:100%}
+  .av img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-select:none}
+  .kid .av svg{position:absolute;inset:0;width:100%;height:100%;filter:none}
+  .sweep2{animation:sweep2 2.4s ease-in-out infinite}
+  @keyframes sweep2{0%{transform:translateX(-20px)}60%,100%{transform:translateX(110px)}}
   /* 完成徽章 */
   .badge{position:absolute;right:2cqw;top:2cqh;z-index:4;font-family:'Huninn',sans-serif;font-size:clamp(12px,11cqmin,42px);
          color:#fff;background:var(--coral);padding:.15em .5em .2em;transform:rotate(8deg) scale(0);
@@ -143,7 +148,7 @@
   @keyframes wave{0%{transform:rotate(30deg) scale(.8)}100%{transform:none}}
 
   @media (prefers-reduced-motion:reduce){
-    .seat.all::before,.tw,.sweep,.bub,.fx,.seat.all,.armup,.tb.on svg{animation:none!important}
+    .seat.all::before,.tw,.sweep,.sweep2,.bub,.fx,.seat.all,.armup,.tb.on svg{animation:none!important}
     .fx{display:none}
   }
 </style>
@@ -302,6 +307,32 @@ function kidSVG(i){
 </svg>`;
 }
 
+/* GPT 畫好的小朋友（有圖就用圖，沒有就用程式畫的） */
+const AV = new Set([1,2,3,4]);
+function avatar(i){
+  const p = String(i).padStart(2,'0');
+  return `<div class="av"><img src="img/${p}.webp" alt="" draggable="false">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <defs><clipPath id="ac${i}"><path d="M1.5 87.5H98.5V96.5H1.5Z"/></clipPath>
+      <linearGradient id="acup${i}" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#E4F4FF"/><stop offset="1" stop-color="#B9DDF5"/></linearGradient></defs>
+    <g class="t-on">${star(65,45,4.2,'a')}${star(37,49,3.2,'b')}${star(60,39,2.4,'c')}${star(41,40,2,'a')}</g>
+    <g class="d-on">
+      <path d="M1.5 87.5H98.5V96.5H1.5Z" fill="#FFF3C4" opacity=".35"/>
+      <g clip-path="url(#ac${i})"><path class="sweep2" d="M10 86H18L12 98H4Z M21 86H24L18 98H15Z" fill="#fff" opacity=".9"/></g>
+      ${star(7,84,4.5,'a','#FFF6B0')}${star(94,85,4.2,'b','#FFF6B0')}${star(52,93,2.8,'c')}${star(76,92.5,2.6,'a')}${star(26,92.5,2.6,'b')}
+    </g>
+    <g class="r-on"><g class="armup" transform="rotate(10 88 30)">
+      <path d="M80 14H96L93.5 36Q88 39 82.5 36Z" fill="url(#acup${i})" stroke="#4A90C2" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M81 21H95L93.5 36Q88 39 82.5 36Z" fill="#6FCBF2" opacity=".7"/>
+      <path d="M83.5 17L85 33" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+      <circle class="bub" cx="84" cy="9" r="1.7" fill="#BDE7FB" stroke="#4A90C2" stroke-width=".5"/>
+      <circle class="bub b" cx="90" cy="6" r="2.2" fill="#BDE7FB" stroke="#4A90C2" stroke-width=".5"/>
+      <circle class="bub c" cx="95" cy="10" r="1.4" fill="#BDE7FB" stroke="#4A90C2" stroke-width=".5"/>
+      ${star(100,20,3.5,'a','#FFF6B0')}${star(75,10,2.6,'c','#FFF6B0')}
+    </g></g>
+  </svg></div>`;
+}
+
 /* ---------- 狀態 ---------- */
 const KEY = 'brush-tracker-v2';
 let S = {n:16, active:{tooth:true,table:true,rinse:true}, done:{tooth:[],table:[],rinse:[]}};
@@ -337,7 +368,7 @@ function build(){
     const i = k+1;
     return `<div class="seat" data-seat="${i}">
       <div class="num">${i}</div><div class="badge">完成！</div>
-      <div class="kid">${kidSVG(i)}</div>
+      <div class="kid">${AV.has(i) ? avatar(i) : kidSVG(i)}</div>
       <div class="btns">${act.map(t => `<button class="tb ${t}" data-t="${t}" aria-label="${i} 號${LABEL[t]}">${ICONS[t]}<span>${LABEL[t]}</span></button>`).join('')}</div>
     </div>`;
   }).join('');
