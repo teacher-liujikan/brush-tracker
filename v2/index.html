@@ -113,11 +113,8 @@
   .av{position:relative;height:100%;aspect-ratio:1;max-width:100%}
   .av img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-select:none}
   .kid .av svg{position:absolute;inset:0;width:100%;height:100%;filter:none}
-  /* 平常輕輕晃，完成的人跳得比較開心 */
-  .av img{transform-origin:50% 95%;animation:idle 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
-  @keyframes idle{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-1.2%) rotate(-1.2deg)}75%{transform:translateY(-1.2%) rotate(1.2deg)}}
-  .seat.all .av img{animation:happy .9s ease-in-out infinite;animation-delay:var(--d,0s)}
-  @keyframes happy{0%,100%{transform:translateY(0) scale(1,1)}40%{transform:translateY(-5%) scale(.98,1.03)}55%{transform:translateY(0) scale(1.04,.96)}}
+  /* 平常不動，按下去才動一下 */
+  .av img{transform-origin:50% 95%}
   .av.grin img{animation:grin .8s cubic-bezier(.34,1.56,.64,1)}
   @keyframes grin{0%{transform:scale(1)}30%{transform:scale(1.14) rotate(-4deg)}55%{transform:scale(1.08) rotate(4deg)}100%{transform:scale(1)}}
   .av.wiggle img{animation:wiggle .8s ease-in-out}
